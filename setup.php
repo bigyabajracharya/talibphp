@@ -13,11 +13,12 @@ $reset  = "\033[0m";
 
 echo PHP_EOL;
 echo $cyan . $bold;
-echo "  _        _ _ _       _  _ __  " . PHP_EOL;
-echo " | |_ __ _| (_) |__  | || '_ \ " . PHP_EOL;
-echo " | __/ _\` | | | '_ \ | || |_) |" . PHP_EOL;
-echo " | || (_| | | | |_) ||_||  __/ " . PHP_EOL;
-echo "  \__\__,_|_|_|_.__/  (_)|_|   " . PHP_EOL;
+echo '  ████████╗ █████╗ ██╗     ██╗██████╗ ██████╗ ██╗  ██╗██████╗ ' . PHP_EOL;
+echo '  ╚══██╔══╝██╔══██╗██║     ██║██╔══██╗██╔══██╗██║  ██║██╔══██╗' . PHP_EOL;
+echo '     ██║   ███████║██║     ██║██████╔╝██████╔╝███████║██████╔╝' . PHP_EOL;
+echo '     ██║   ██╔══██║██║     ██║██╔══██╗██╔═══╝ ██╔══██║██╔═══╝ ' . PHP_EOL;
+echo '     ██║   ██║  ██║███████╗██║██████╔╝██║     ██║  ██║██║     ' . PHP_EOL;
+echo '     ╚═╝   ╚═╝  ╚═╝╚══════╝╚═╝╚═════╝ ╚═╝     ╚═╝  ╚═╝╚═╝     ' . PHP_EOL;
 echo $reset . PHP_EOL;
 echo $bold . "  talibphp — PHP Framework" . $reset . PHP_EOL;
 echo "  https://github.com/bigyabajracharya/talibphp" . PHP_EOL;
