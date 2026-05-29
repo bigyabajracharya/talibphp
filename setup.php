@@ -50,15 +50,56 @@ foreach (['uploads', 'uploads/small'] as $dir) {
 }
 
 echo PHP_EOL;
-echo $bold . "  Next steps:" . $reset . PHP_EOL;
+echo "  " . $bold . "Before running migrations, make sure you have:" . $reset . PHP_EOL;
+echo "    • Updated " . $cyan . "phinx.php" . $reset . " with your database credentials." . PHP_EOL;
+echo "    • Created the database in MySQL." . PHP_EOL;
 echo PHP_EOL;
-echo "  1. Open " . $cyan . "phinx.php" . $reset . " and update your database credentials." . PHP_EOL;
-echo "  2. Run migrations:" . PHP_EOL;
-echo $cyan . "       vendor/bin/phinx migrate" . $reset . PHP_EOL;
-echo "  3. Seed the admin user:" . PHP_EOL;
-echo $cyan . "       vendor/bin/phinx seed:run -s AdminSeeder" . $reset . PHP_EOL;
-echo "  4. Set your Apache DocumentRoot to the " . $cyan . "project root" . $reset . " (not /public)." . PHP_EOL;
-echo "  5. Visit your site and log in at " . $cyan . "/admin" . $reset . PHP_EOL;
+
+// ── Interactive prompt ──────────────────────────────────────────────────────
+echo $bold . "  Would you like to run migrations and seed the admin user now? [y/N]: " . $reset;
+
+$handle = fopen('php://stdin', 'r');
+$answer = strtolower(trim(fgets($handle)));
+fclose($handle);
+
+if ($answer === 'y' || $answer === 'yes') {
+    echo PHP_EOL;
+
+    // Run migrations
+    echo $cyan . "  Running: vendor/bin/phinx migrate" . $reset . PHP_EOL;
+    passthru('vendor/bin/phinx migrate', $migrateCode);
+
+    echo PHP_EOL;
+
+    if ($migrateCode === 0) {
+        // Run seeder only if migrations succeeded
+        echo $cyan . "  Running: vendor/bin/phinx seed:run -s AdminSeeder" . $reset . PHP_EOL;
+        passthru('vendor/bin/phinx seed:run -s AdminSeeder', $seedCode);
+        echo PHP_EOL;
+
+        if ($seedCode === 0) {
+            echo $green . "  ✓ Migrations and seeder completed successfully!" . $reset . PHP_EOL;
+        } else {
+            echo $yellow . "  ⚠ Seeder failed. Run it manually when ready:" . $reset . PHP_EOL;
+            echo $cyan   . "      vendor/bin/phinx seed:run -s AdminSeeder" . $reset . PHP_EOL;
+        }
+    } else {
+        echo $yellow . "  ⚠ Migrations failed. Check your phinx.php credentials and try again:" . $reset . PHP_EOL;
+        echo $cyan   . "      vendor/bin/phinx migrate" . $reset . PHP_EOL;
+        echo $cyan   . "      vendor/bin/phinx seed:run -s AdminSeeder" . $reset . PHP_EOL;
+    }
+} else {
+    echo PHP_EOL;
+    echo $yellow . "  Skipped. Run these commands manually when ready:" . $reset . PHP_EOL;
+    echo PHP_EOL;
+    echo "    " . $cyan . "vendor/bin/phinx migrate" . $reset . PHP_EOL;
+    echo "    " . $cyan . "vendor/bin/phinx seed:run -s AdminSeeder" . $reset . PHP_EOL;
+}
+
+echo PHP_EOL;
+echo "  " . $bold . "Next steps:" . $reset . PHP_EOL;
+echo "    1. Point Apache DocumentRoot to the " . $cyan . "project root" . $reset . " (not /public)." . PHP_EOL;
+echo "    2. Visit your site and log in at " . $cyan . "/admin" . $reset . PHP_EOL;
 echo PHP_EOL;
 echo "  " . $bold . "Default admin credentials (change after first login!):" . $reset . PHP_EOL;
 echo "  Email:    " . $cyan . "admin@example.com" . $reset . PHP_EOL;
