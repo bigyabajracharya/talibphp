@@ -1,0 +1,32 @@
+{
+    "name": "bigya/talibphp",
+    "description": "talibphp — a simple, efficient PHP framework with Phinx migrations and a built-in admin panel.",
+    "type": "project",
+    "license": "MIT",
+    "keywords": ["php", "framework", "phinx", "migrations", "admin", "mvc"],
+    "authors": [
+        {
+            "name": "Bigya Bajracharya",
+            "email": "bigya.bajracharya1@gmail.com"
+        }
+    ],
+    "require": {
+        "php": ">=7.4"
+    },
+    "require-dev": {
+        "robmorgan/phinx": "^0.16.11"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "scripts": {
+        "post-create-project-cmd": [
+            "php setup.php"
+        ]
+    },
+    "config": {
+        "optimize-autoloader": true
+    }
+}

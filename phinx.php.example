@@ -1,0 +1,52 @@
+<?php
+
+/**
+ * phinx.php.example
+ *
+ * Copy this file to phinx.php and fill in your database credentials.
+ * phinx.php is gitignored — never commit real credentials.
+ *
+ *   cp phinx.php.example phinx.php
+ */
+
+return [
+    'paths' => [
+        'migrations' => '%%PHINX_CONFIG_DIR%%/db/migrations',
+        'seeds'      => '%%PHINX_CONFIG_DIR%%/db/seeds',
+    ],
+    'environments' => [
+        'default_migration_table' => 'phinxlog',
+        'default_environment'     => 'development',
+
+        'production' => [
+            'adapter' => 'mysql',
+            'host'    => 'localhost',
+            'name'    => 'your_production_db',
+            'user'    => 'your_db_user',
+            'pass'    => 'your_db_password',
+            'port'    => '3306',
+            'charset' => 'utf8',
+        ],
+
+        'development' => [
+            'adapter' => 'mysql',
+            'host'    => 'localhost',
+            'name'    => 'your_dev_db',
+            'user'    => 'root',
+            'pass'    => '',
+            'port'    => '3306',
+            'charset' => 'utf8',
+        ],
+
+        'testing' => [
+            'adapter' => 'mysql',
+            'host'    => 'localhost',
+            'name'    => 'your_test_db',
+            'user'    => 'root',
+            'pass'    => '',
+            'port'    => '3306',
+            'charset' => 'utf8',
+        ],
+    ],
+    'version_order' => 'creation',
+];

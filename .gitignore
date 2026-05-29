@@ -1,0 +1,26 @@
+# === Runtime / Environment ===
+
+# DB credentials (each developer creates their own)
+/phinx.php
+
+# Runtime error log (auto-created by setup.php)
+/error.log
+
+# === Uploads (user content, not source code) ===
+/uploads/*
+!/uploads/.gitkeep
+/uploads/small/*
+!/uploads/small/.gitkeep
+
+# Symlink in public/ that points to /uploads/
+/public/uploads
+
+# === Composer ===
+/vendor/
+
+# === OS / IDE ===
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
